@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Chat App</h1>
+        <div id="status" class="pill offline">offline</div>
+      </header>
+
+      <section class="panel">
+        <h2>Auth</h2>
+        <form id="registerForm">
+          <label>
+            Username
+            <input id="regUsername" placeholder="alice" required />
+          </label>
+          <label>
+            Display name
+            <input id="regDisplayName" placeholder="Alice" />
+          </label>
+          <label>
+            Password
+            <input id="regPassword" type="password" placeholder="••••••" required />
+          </label>
+          <button type="submit">Register</button>
+        </form>
+        <form id="loginForm">
+          <label>
+            Username
+            <input id="loginUsername" placeholder="alice" required />
+          </label>
+          <label>
+            Password
+            <input id="loginPassword" type="password" placeholder="••••••" required />
+          </label>
+          <button type="submit">Login</button>
+        </form>
+        <div class="row">
+          <div id="currentUser"></div>
+          <button id="enableNotifications">Enable notifications</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Conversations</h2>
+        <form id="conversationForm">
+          <label>
+            Participant IDs (comma separated, include yourself)
+            <input id="participantIds" placeholder="userId1,userId2" required />
+          </label>
+          <div class="row gap">
+            <input id="findUserInput" placeholder="Find user by username" />
+            <button id="findUserBtn" type="button">Find</button>
+          </div>
+          <div id="userSearchResults" class="list"></div>
+          <label>
+            Name (optional for group)
+            <input id="conversationName" placeholder="Group name" />
+          </label>
+          <label class="inline">
+            <input type="checkbox" id="isGroup" />
+            Group conversation
+          </label>
+          <button type="submit">Create conversation</button>
+        </form>
+        <button id="refreshConversations">Refresh my conversations</button>
+        <div class="row gap">
+          <input id="renameInput" placeholder="Rename selected conversation" />
+          <button id="renameBtn" type="button">Rename</button>
+        </div>
+        <div class="row gap">
+          <input id="addMembersInput" placeholder="Add member IDs (comma separated)" />
+          <button id="addMembersBtn" type="button">Add members</button>
+        </div>
+        <ul id="conversationList" class="list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Messages</h2>
+        <div id="activeConversation"></div>
+        <div class="row gap">
+          <input id="searchInput" placeholder="Search in conversation" />
+          <button id="searchBtn" type="button">Search</button>
+        </div>
+        <div id="messages" class="messages"></div>
+        <div id="typing" class="typing"></div>
+        <form id="messageForm">
+          <input id="messageInput" placeholder="Type a message..." autocomplete="off" />
+          <input id="fileInput" type="file" />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+
